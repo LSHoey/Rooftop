@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {useNavigate} from "react-router";
 import { login } from "../services/authService.ts";
+import { eventBus } from "../lib/eventBus.ts";
 
 const Login = () => {
   const [error, setError] = useState<string | null>(null);
@@ -13,7 +14,7 @@ const Login = () => {
         (e.target as any).password.value
       );
       navigate("/");
-      console.log("Login successful:", response);
+      eventBus.emit("login:success");
     } catch (error) {
       setError("Login failed");
     }

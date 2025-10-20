@@ -27,11 +27,17 @@ const TaskPage = () => {
       toast.success(`Task "${data.task.title}" is unblocked and can be resumed.`);
     };
 
+    const loginSucess = () => {
+      toast.success(`Login successful. Welcome back!`);
+    }
+
     eventBus.on('task:blocked', onTaskBlocked);
     eventBus.on('task:unblocked', onTaskUnblocked);
+    eventBus.on('login:success', loginSucess);
     return () => {
       eventBus.off('task:blocked', onTaskBlocked);
       eventBus.off('task:unblocked', onTaskUnblocked);
+      eventBus.off('login:success', loginSucess);
     }
   }, []);
 

@@ -63,7 +63,7 @@ export const useTaskManager = () => {
   }, [tasks]);
 
   const isActionable = (task: Task): boolean => {
-    return task.state === "todo" || task.state === "in_progress";
+    return task.state != 'blocked';
   };
 
   const getBlockedTasks = (task: Task): Task[] => {

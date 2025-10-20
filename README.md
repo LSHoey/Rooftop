@@ -2,55 +2,49 @@
 
 A React TypeScript application that provides intelligent task management with automatic dependency evaluation and state propagation. When tasks are marked as completed, dependent tasks automatically become actionable, creating a seamless workflow experience.
 
+
 ## 🚀 How to Run the Project
 
 ### Prerequisites
 - **Node.js** (v14 or higher) - [Download here](https://nodejs.org/)
 - **npm** (comes with Node.js) or **yarn**
 
+
 ### Step-by-Step Setup
 
-1. **Clone and Navigate**
+1. **Clone the repository and navigate to the project root**
    ```bash
    git clone <repository-url>
-   cd rooftop/frontend
+   cd rooftop
    ```
 
-2. **Install Dependencies**
+2. **Start the backend server**
    ```bash
+   cd backend
    npm install
-   # or
-   yarn install
+   node server.js
    ```
+   The backend will run on [http://localhost:5000](http://localhost:5000) by default.
 
-3. **Start Development Server**
+3. **In a new terminal, navigate to the frontend folder**
    ```bash
+   cd ../frontend
+   npm install
    npm start
    # or
    yarn start
    ```
 
-4. **Open Your Browser**
-   - Navigate to [http://localhost:3000](http://localhost:3000)
+4. **Open your browser**
+   - Go to [http://localhost:3000](http://localhost:3000)
    - The app will automatically reload when you make changes
 
-### Available Scripts
 
 #### `npm start`
 Runs the app in development mode at [http://localhost:3000](http://localhost:3000).
 - Hot reload enabled
 - Lint errors shown in console
 
-#### `npm test`
-Launches the test runner in interactive watch mode.
-
-#### `npm run build`
-Creates an optimized production build in the `build/` folder.
-- Minified and optimized for deployment
-- Ready for hosting on any static server
-
-#### `npm run eject`
-⚠️ **One-way operation!** Ejects from Create React App for full configuration control.
 
 ## 🎯 Features
 
@@ -59,7 +53,12 @@ Creates an optimized production build in the `build/` folder.
 - ✅ **State Propagation**: Changes cascade through dependency chains
 - ✅ **Visual Feedback**: Clear indicators for task states (todo, in-progress, blocked, done)
 - ✅ **Filtering**: View tasks by state or see all tasks
-- ✅ **Add/Delete/Edit Tasks**: Create new tasks or modify existing ones with dependencies (when user is logged in)
+### User Login Requirement
+
+> **Note:** Task management features (add, edit, delete) are only unlocked after you log in.  
+> A mock user system is used for demonstration.  
+> **Mock user details can be found in the application's login interface.**
+
 
 ### Task States
 - **Todo**: Ready to be worked on
@@ -112,11 +111,6 @@ recomputeTaskStates(task, allTasks): Promise<Task[]>
 - **State Maps**: Memoized lookup tables for performance optimization
 - **Visited Set**: Prevents infinite loops during recursive propagation
 
-### Algorithms
-1. **Dependency Resolution**: O(n) filtering to find dependent/dependency relationships
-2. **State Propagation**: Recursive depth-first traversal with cycle detection
-3. **Actionability Check**: O(k) where k is the number of dependencies per task
-4. **Filtering**: O(n) linear search with optional memoization
 
 ## 🛠️ Project Structure
 
@@ -153,7 +147,13 @@ rooftop/
 ## 🔧 Assumptions and Trade-offs
 
 ### Assumptions
-- **No Circular Dependencies**: The system assumes a valid DAG structure
+- **No Circular Dependencies**: Tasks will not form a circular dependency chain (e.g., A → B → A).
+
+Circular dependencies, if detected, will be skipped with a warning.
+
+- **Task IDs are unique**
+Each task has a globally unique identifier (id: string), assumed to be generated safely
+
 - **Small to Medium Task Lists**: Current implementation optimized for <1000 tasks
 - **Single User**: No multi-user conflict resolution
 - **Browser Storage**: Uses localStorage for persistence (development only)

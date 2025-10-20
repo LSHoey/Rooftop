@@ -22,6 +22,11 @@ export const updateTask = async(updatedTask: Task) => {
 export const deleteTask = async(taskId: string) => {
     let tasks = await getTasks();
     tasks = tasks.filter((t: Task) => t.id !== taskId);
+    // remove dependencies on deleted task
+    tasks = tasks.map((t: Task) => ({
+        ...t,
+        dependencies: t.dependencies.filter(depId => depId !== taskId)
+    }));
     localStorage.setItem('tasks', JSON.stringify(tasks)); // mimic api calling
     return tasks;
 }
